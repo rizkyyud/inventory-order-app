@@ -1,0 +1,53 @@
+{
+  "info": {
+    "name": "Inventory Order App",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get Items",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/api/items?page=0&size=10&includeStock=true",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "items"],
+          "query": [
+            {"key": "page", "value": "0"},
+            {"key": "size", "value": "10"},
+            {"key": "includeStock", "value": "true"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create Item",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"name\": \"Marker\",\n  \"price\": 15\n}"},
+        "url": "http://localhost:8080/api/items"
+      }
+    },
+    {
+      "name": "Create Inventory Top Up",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"itemId\": 1,\n  \"qty\": 3,\n  \"type\": \"T\"\n}"},
+        "url": "http://localhost:8080/api/inventories"
+      }
+    },
+    {
+      "name": "Create Order",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"orderNo\": \"ORD-101\",\n  \"itemId\": 1,\n  \"qty\": 1,\n  \"price\": 5\n}"},
+        "url": "http://localhost:8080/api/orders"
+      }
+    }
+  ]
+}
